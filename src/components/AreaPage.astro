@@ -4,11 +4,11 @@ import Layout from '../layouts/Layout.astro';
 const { title, subtitle, heroImg, roman = 'I', lawyer, waMsg, metaDesc } = Astro.props;
 
 const B = (import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/');
-const WA = '5511953545061'; // PLACEHOLDER — confirmar número real com o Mailson
+const WA = '5511953545061';
 const waLink = `https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(waMsg)}`;
 ---
 
-<Layout title={`${title} — Mendonça & Ferreira Advocacia`} description={metaDesc}>
+<Layout title={`${title} — Mendonça & Ferreira Advocacia`} description={metaDesc} areaWaMsg={waMsg}>
 
   <!-- MINI-HERO -->
   <section class="ah" style={`--ah-img: url('${B}images/${heroImg}')`}>
@@ -110,6 +110,11 @@ const waLink = `https://api.whatsapp.com/send?phone=${WA}&text=${encodeURICompon
   </section>
 
   <style>
+    /* "Como funciona" tem 3 passos aqui (a home tem 4) — grid próprio pra não
+       herdar o de 4 colunas do Layout e ficar puxado pra esquerda */
+    .process__steps { grid-template-columns:repeat(3,1fr); }
+    .process__steps::before { left:16.667%; right:16.667%; }
+
     /* MINI-HERO da área */
     .ah { position:relative; padding:12rem 0 5rem; overflow:hidden; border-bottom:1px solid var(--gold-border); }
     .ah::before { content:''; position:absolute; inset:0; background-image:var(--ah-img); background-size:cover; background-position:center; filter:grayscale(1) contrast(1.05) brightness(1.02) sepia(0.24) hue-rotate(-10deg); transform:scale(1.04); }
